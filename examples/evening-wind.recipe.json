@@ -1,0 +1,55 @@
+{
+  "schema": "nw.sound-recipe/v1",
+  "id": "evening-wind",
+  "name": "Evening wind",
+  "family": "ambience",
+  "seed": "42",
+  "sampleRateHz": 48000,
+  "channels": 2,
+  "frames": 384000,
+  "masterGain": 0.85,
+  "loop": {
+    "enabled": true,
+    "crossfadeFrames": 12000
+  },
+  "layers": [
+    {
+      "id": "wind",
+      "name": "Wind bed",
+      "source": {
+        "type": "noise",
+        "color": "pink"
+      },
+      "offsetFrames": 0,
+      "lengthFrames": 384000,
+      "gain": 0.28,
+      "pan": 0,
+      "attackFrames": 0,
+      "releaseFrames": 0,
+      "filter": {
+        "type": "lowpass",
+        "cutoffHz": 700,
+        "endCutoffHz": 700
+      }
+    },
+    {
+      "id": "breath",
+      "name": "Low movement",
+      "source": {
+        "type": "noise",
+        "color": "brown"
+      },
+      "offsetFrames": 0,
+      "lengthFrames": 384000,
+      "gain": 0.12,
+      "pan": 0,
+      "attackFrames": 0,
+      "releaseFrames": 0,
+      "filter": {
+        "type": "lowpass",
+        "cutoffHz": 170,
+        "endCutoffHz": 170
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "nw.sound-recipe/v1",
+  "id": "metal-strike",
+  "name": "Metal strike",
+  "family": "impact",
+  "seed": "42",
+  "sampleRateHz": 48000,
+  "channels": 1,
+  "frames": 28800,
+  "masterGain": 0.85,
+  "loop": {
+    "enabled": false,
+    "crossfadeFrames": 0
+  },
+  "layers": [
+    {
+      "id": "body",
+      "name": "Low body",
+      "source": {
+        "type": "sine",
+        "frequencyHz": 190,
+        "endFrequencyHz": 48
+      },
+      "offsetFrames": 0,
+      "lengthFrames": 28800,
+      "gain": 0.43,
+      "pan": 0,
+      "attackFrames": 24,
+      "releaseFrames": 28776,
+      "filter": {
+        "type": "none",
+        "cutoffHz": 8000,
+        "endCutoffHz": 8000
+      }
+    },
+    {
+      "id": "texture",
+      "name": "Material transient",
+      "source": {
+        "type": "noise",
+        "color": "pink"
+      },
+      "offsetFrames": 0,
+      "lengthFrames": 28800,
+      "gain": 0.27,
+      "pan": 0,
+      "attackFrames": 48,
+      "releaseFrames": 28752,
+      "filter": {
+        "type": "highpass",
+        "cutoffHz": 1100,
+        "endCutoffHz": 1100
+      }
+    },
+    {
+      "id": "resonance",
+      "name": "Metal resonance",
+      "source": {
+        "type": "sine",
+        "frequencyHz": 2143,
+        "endFrequencyHz": 2080
+      },
+      "offsetFrames": 0,
+      "lengthFrames": 28800,
+      "gain": 0.06,
+      "pan": 0,
+      "attackFrames": 96,
+      "releaseFrames": 28704,
+      "filter": {
+        "type": "none",
+        "cutoffHz": 8000,
+        "endCutoffHz": 8000
+      }
+    }
+  ]
+}

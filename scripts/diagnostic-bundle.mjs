@@ -1,0 +1,7 @@
+// Isolated UI diagnostic only. Real compiled application + genuine React;
+// host storage, secure-origin crypto and workers are explicit test doubles.
+import ts from '../node_modules/typescript/lib/typescript.js';import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url))),output=process.argv[2];if(!output||!path.isAbsolute(output))throw new Error('Specify an absolute diagnostic output path.');
+const modules=[];async function scan(dir){for(const e of await fs.readdir(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())await scan(f);else if(e.name.endsWith('.js')){const id=path.relative(path.join(root,'dist'),f).replaceAll(path.sep,'/');if(!/^(core|ui)\//.test(id))continue;let source=await fs.readFile(f,'utf8');source=source.replaceAll('import.meta.url','"http://diagnostic.invalid/ui/App.js"');const result=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}});modules.push(`M[${JSON.stringify(id)}]=function(require,module,exports){${result.outputText}\n};`);}}}await scan(path.join(root,'dist'));
+const loader=`const M={},C={};${modules.join('\n')}function load(id){if(C[id])return C[id].exports;const m={exports:{}};C[id]=m;M[id](p=>{const a=id.split('/');a.pop();for(const part of p.split('/')){if(part==='..')a.pop();else if(part!=='.')a.push(part);}return load(a.join('/'));},m,m.exports);return m.exports;}load('ui/main.js');`;
+await fs.writeFile(output,loader);

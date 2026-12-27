@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Nobodyworld Sound Design",
+  "version": "0.1.0-alpha.1",
+  "identifier": "com.nobodyworld.sound-design",
+  "build": {
+    "beforeDevCommand": "node scripts/serve.mjs --port 3179",
+    "devUrl": "http://127.0.0.1:3179",
+    "beforeBuildCommand": "node scripts/build.mjs",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{"label":"main","title":"Sound Design · Nobodyworld","width":1440,"height":980,"minWidth":720,"minHeight":540}],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'",
+      "capabilities": ["main"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "windows": {"nsis":{"installMode":"currentUser"}}
+  }
+}

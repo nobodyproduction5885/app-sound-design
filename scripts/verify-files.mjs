@@ -1,0 +1,5 @@
+// Verify the named delivery files; the builder's archive inventory covers archive additions.
+import fs from 'node:fs/promises';import path from 'node:path';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url))),inventory=JSON.parse(await fs.readFile(path.join(root,'SOURCE-INVENTORY.json'),'utf8'));let count=0;
+for(const item of inventory.files){if(typeof item.path!=='string'||item.path.split('/').some(p=>!p||p==='.'||p==='..')||path.isAbsolute(item.path))throw new Error('Unsafe inventory path');const file=path.join(root,...item.path.split('/'));let q=file;while(q!==root){if((await fs.lstat(q)).isSymbolicLink())throw new Error('Linked inventory input');q=path.dirname(q);}const bytes=await fs.readFile(file);if(bytes.length!==item.bytes||createHash('sha256').update(bytes).digest('hex')!==item.sha256)throw new Error('Mismatch: '+item.path);count++;}
+console.log(JSON.stringify({status:'PASS',verifiedFiles:count,scope:'Named source/prebuilt bytes match delivery inventory; not runtime, signature or acceptance.'}));

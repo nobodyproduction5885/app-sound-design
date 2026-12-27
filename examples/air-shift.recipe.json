@@ -1,0 +1,36 @@
+{
+  "schema": "nw.sound-recipe/v1",
+  "id": "air-shift",
+  "name": "Air shift",
+  "family": "whoosh",
+  "seed": "42",
+  "sampleRateHz": 48000,
+  "channels": 1,
+  "frames": 67200,
+  "masterGain": 0.85,
+  "loop": {
+    "enabled": false,
+    "crossfadeFrames": 0
+  },
+  "layers": [
+    {
+      "id": "air",
+      "name": "Filtered air",
+      "source": {
+        "type": "noise",
+        "color": "white"
+      },
+      "offsetFrames": 0,
+      "lengthFrames": 67200,
+      "gain": 0.45,
+      "pan": 0,
+      "attackFrames": 24000,
+      "releaseFrames": 32000,
+      "filter": {
+        "type": "lowpass",
+        "cutoffHz": 180,
+        "endCutoffHz": 9000
+      }
+    }
+  ]
+}

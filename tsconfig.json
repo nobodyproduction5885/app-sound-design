@@ -1,0 +1,10 @@
+{
+ "compilerOptions": {
+  "target":"ES2022","module":"ES2022","moduleResolution":"Bundler",
+  "lib":["ES2022","DOM","DOM.Iterable"],"strict":true,"noUncheckedIndexedAccess":true,
+  "exactOptionalPropertyTypes":true,"skipLibCheck":true,"forceConsistentCasingInFileNames":true,
+  "rootDir":"src","outDir":"dist","sourceMap":true,"declaration":true,
+  "jsx":"react","jsxFactory":"h","jsxFragmentFactory":"Fragment"
+ },
+ "include":["src/**/*.ts","src/**/*.tsx"],"exclude":["src/cli/**/*.mjs","src/adapters/**/*.mjs"]
+}

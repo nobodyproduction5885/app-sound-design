@@ -1,0 +1,34 @@
+{
+  "name": "app-sound-design",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0 <25"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test --test-concurrency=1 tests/core.test.mjs tests/cli.test.mjs tests/server.test.mjs tests/review-regressions.test.mjs tests/launchers.test.mjs tests/offline-acceptance.test.mjs tests/cross-runtime-analysis.test.mjs tests/transfer.test.mjs tests/native-test-config.test.mjs tests/native-acceptance-boundary.test.mjs tests/creative-studies.test.mjs",
+    "check": "node scripts/check.mjs",
+    "audit:source": "node scripts/audit-source.mjs",
+    "typecheck": "node node_modules/typescript/lib/tsc.js --noEmit",
+    "desktop:prepare": "node scripts/native-build.mjs --prepare-lock",
+    "desktop:check": "node scripts/native-build.mjs --check",
+    "desktop:build": "node scripts/native-build.mjs --installer",
+    "test:cli-contract": "node scripts/accept-cli.mjs",
+    "test:offline": "node scripts/accept-offline.mjs",
+    "desktop:test": "cargo test --manifest-path src-tauri/Cargo.toml --locked",
+    "desktop:inspect-acceptance": "node scripts/inspect-native-acceptance-config.mjs",
+    "preview:creative": "node scripts/render-creative-study.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "description": "Local sound-effects production: deterministic recipes, audition, approval and PCM WAV export.",
+  "bin": {
+    "nw-sound": "./nw-sound.mjs"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "nw.sound-recipe/v1",
+  "id": "glass-confirm",
+  "name": "Glass confirmation",
+  "family": "ui",
+  "seed": "42",
+  "sampleRateHz": 48000,
+  "channels": 1,
+  "frames": 9600,
+  "masterGain": 0.85,
+  "loop": {
+    "enabled": false,
+    "crossfadeFrames": 0
+  },
+  "layers": [
+    {
+      "id": "tone",
+      "name": "Glass tone",
+      "source": {
+        "type": "sine",
+        "frequencyHz": 880,
+        "endFrequencyHz": 1320
+      },
+      "offsetFrames": 0,
+      "lengthFrames": 9600,
+      "gain": 0.22,
+      "pan": 0,
+      "attackFrames": 96,
+      "releaseFrames": 6720,
+      "filter": {
+        "type": "none",
+        "cutoffHz": 8000,
+        "endCutoffHz": 8000
+      }
+    },
+    {
+      "id": "harmonic",
+      "name": "Upper partial",
+      "source": {
+        "type": "sine",
+        "frequencyHz": 1760,
+        "endFrequencyHz": 1980
+      },
+      "offsetFrames": 0,
+      "lengthFrames": 9600,
+      "gain": 0.07,
+      "pan": 0,
+      "attackFrames": 96,
+      "releaseFrames": 6720,
+      "filter": {
+        "type": "none",
+        "cutoffHz": 8000,
+        "endCutoffHz": 8000
+      }
+    }
+  ]
+}

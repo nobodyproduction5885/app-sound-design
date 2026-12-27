@@ -1,0 +1,6 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));let files=0;
+async function scan(p){for(const item of await fs.readdir(p,{withFileTypes:true})){if(['dist','prebuilt','.git','reports','node_modules'].includes(item.name))continue;const file=path.join(p,item.name);if(item.isSymbolicLink())throw new Error('Linked source input: '+file);if(item.isDirectory())await scan(file);else{files++;if(/\.(woff2?|ttf|otf)$/i.test(item.name))throw new Error('Font binary not allowed in delivery');if(file.includes(`${path.sep}.github${path.sep}workflows${path.sep}`)||item.name==='dependabot.yml')throw new Error('Hosted automation is disabled');}}}
+await scan(root);const p=JSON.parse(await fs.readFile(path.join(root,'package.json'),'utf8'));if(Object.keys(p.dependencies||{}).length)throw new Error('Offline runtime must not hide registry dependencies');
+const config=JSON.parse(await fs.readFile(path.join(root,'src-tauri/tauri.conf.json'),'utf8'));if(config.app.security.csp.includes("'unsafe-eval'")||config.app.windows.length!==1)throw new Error('Unexpected native security surface');
+console.log(`Source policy audit PASS: ${files} files; no fonts, hidden registry runtime or hosted workflow.`);

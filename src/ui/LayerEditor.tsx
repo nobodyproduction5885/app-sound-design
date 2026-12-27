@@ -1,0 +1,29 @@
+import { h, Fragment } from './react.js';
+import { type Layer, type Recipe } from '../core/index.js';
+import { Field, Slider, type InputEvent, type SelectEvent } from './controls.js';
+import { Icon } from './icons.js';
+export function LayerEditor({ recipe, selected, onSelect, onChange, onAdd, onRemove, disabled }: {
+    recipe: Recipe;
+    selected: string;
+    onSelect: (id: string) => void;
+    onChange: (layer: Layer) => void;
+    onAdd: (kind: 'sine' | 'noise') => void;
+    onRemove: () => void;
+    disabled: boolean;
+}): JSX.Element {
+    const l = recipe.layers.find(l => l.id === selected) || recipe.layers[0]!;
+    const set = (patch: Partial<Layer>) => onChange({ ...l, ...patch });
+    return <section className="layer-section"><div className="section-heading"><h2>Sound layers <span className="count">{recipe.layers.length}/8</span></h2><div className="inline"><button disabled={disabled || recipe.layers.length >= 8} onClick={() => onAdd('sine')}><Icon name="plus" size={14}/>Tone</button><button disabled={disabled || recipe.layers.length >= 8} onClick={() => onAdd('noise')}><Icon name="plus" size={14}/>Noise</button></div></div>
+ <div className="layers-layout"><div className="layer-list" role="tablist" aria-label="Sound layers">{recipe.layers.map((layer, i) => <button key={layer.id} role="tab" aria-selected={l.id === layer.id} className={l.id === layer.id ? 'selected' : ''} onClick={() => onSelect(layer.id)}><span className="layer-index">{String(i + 1).padStart(2, '0')}</span><span>{layer.name}<small>{layer.source.type === 'sample' ? 'Recorded WAV' : layer.source.type === 'sine' ? 'Sine oscillator' : `${layer.source.color} noise`}</small></span><Icon name="chevron" size={13}/></button>)}</div>
+ <fieldset disabled={disabled} className="layer-inspector"><legend className="sr-only">{l.name}</legend><div className="section-heading"><input className="layer-name" aria-label="Layer name" value={l.name} maxLength={160} onChange={(e: InputEvent) => set({ name: e.currentTarget.value })}/><button className="icon-button" disabled={disabled || recipe.layers.length === 1} aria-label="Remove layer" onClick={onRemove}><Icon name="trash" size={15}/></button></div>
+ <div className="control-grid"><Slider label="Layer gain" value={l.gain} min={0} max={1.5} onChange={value => set({ gain: value })} format={v => `${Math.round(v * 100)}%`}/><Slider label="Pan" value={l.pan} min={-1} max={1} onChange={value => set({ pan: value })} format={v => v === 0 ? 'Center' : `${Math.round(Math.abs(v) * 100)}% ${v < 0 ? 'L' : 'R'}`}/>
+ {l.source.type === 'sine' ? <><Field label="Start frequency · Hz"><input type="number" min="20" max="18000" value={l.source.frequencyHz} onChange={(e: InputEvent) => { if (l.source.type === 'sine')
+        set({ source: { ...l.source, frequencyHz: Number(e.currentTarget.value) } }); }}/></Field><Field label="End frequency · Hz"><input type="number" min="20" max="18000" value={l.source.endFrequencyHz} onChange={(e: InputEvent) => { if (l.source.type === 'sine')
+        set({ source: { ...l.source, endFrequencyHz: Number(e.currentTarget.value) } }); }}/></Field></> : l.source.type === 'noise' ? <Field label="Noise texture"><select value={l.source.color} onChange={(e: SelectEvent) => set({ source: { type: 'noise', color: e.currentTarget.value as 'white' | 'pink' | 'brown' } })}><option value="white">White · bright</option><option value="pink">Pink · balanced</option><option value="brown">Brown · low</option></select></Field> : <><Field label="Trim start · frames"><input type="number" min="0" value={l.source.trimStartFrame} onChange={(e: InputEvent) => { if (l.source.type === 'sample')
+        set({ source: { ...l.source, trimStartFrame: Number(e.currentTarget.value) } }); }}/></Field><label className="check"><input type="checkbox" checked={l.source.reverse} onChange={(e: InputEvent) => { if (l.source.type === 'sample')
+        set({ source: { ...l.source, reverse: e.currentTarget.checked } }); }}/>Reverse sample</label></>}
+ <Field label="Filter"><select value={l.filter.type} onChange={(e: SelectEvent) => set({ filter: { ...l.filter, type: e.currentTarget.value as 'none' | 'lowpass' | 'highpass' } })}><option value="none">Bypass</option><option value="lowpass">Low-pass</option><option value="highpass">High-pass</option></select></Field>
+ {l.filter.type !== 'none' ? <><Field label="Cutoff start · Hz"><input type="number" min="20" max="20000" value={l.filter.cutoffHz} onChange={(e: InputEvent) => set({ filter: { ...l.filter, cutoffHz: Number(e.currentTarget.value) } })}/></Field><Field label="Cutoff end · Hz"><input type="number" min="20" max="20000" value={l.filter.endCutoffHz} onChange={(e: InputEvent) => set({ filter: { ...l.filter, endCutoffHz: Number(e.currentTarget.value) } })}/></Field></> : null}
+ {!recipe.loop.enabled ? <><Field label="Start · ms"><input type="number" min="0" max={recipe.frames / 48} step="1" value={l.offsetFrames / 48} onChange={(e: InputEvent) => set({ offsetFrames: Math.round(Number(e.currentTarget.value) * 48) })}/></Field><Field label="Length · ms"><input type="number" min="1" max={recipe.frames / 48} step="1" value={l.lengthFrames / 48} onChange={(e: InputEvent) => set({ lengthFrames: Math.round(Number(e.currentTarget.value) * 48) })}/></Field><Field label="Attack · ms"><input type="number" min="0" step=".1" value={l.attackFrames / 48} onChange={(e: InputEvent) => set({ attackFrames: Math.round(Number(e.currentTarget.value) * 48) })}/></Field><Field label="Release · ms"><input type="number" min="0" step=".1" value={l.releaseFrames / 48} onChange={(e: InputEvent) => set({ releaseFrames: Math.round(Number(e.currentTarget.value) * 48) })}/></Field></> : <p className="muted small full-width">Loop layers span the full sound. The overlap crossfade is rendered into the actual WAV.</p>}
+ </div></fieldset></div></section>;
+}

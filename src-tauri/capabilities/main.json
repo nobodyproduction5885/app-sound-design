@@ -1,0 +1,6 @@
+{
+  "identifier":"main",
+  "description":"Local main window: bounded workspace persistence and user-selected import/export only.",
+  "windows":["main"],
+  "permissions":["allow-load-workspace","allow-save-workspace","allow-import-file","allow-export-file"]
+}

@@ -1,0 +1,23 @@
+[package]
+name = "nobodyworld-sound-design"
+version = "0.1.0-alpha.1"
+description = "Local sound-effects production studio"
+
+edition = "2024"
+rust-version = "1.90"
+license = "LicenseRef-Proprietary"
+
+[lib]
+name = "nobodyworld_sound_design"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.7.0", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.0", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "=0.22.1"
+sha2 = "=0.10.9"
+rfd = "=0.15.4"
