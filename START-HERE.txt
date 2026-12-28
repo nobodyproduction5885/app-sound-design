@@ -1,35 +1,17 @@
-SOUND DESIGN — 0.1.0-alpha.1
+Sound Design | Build from source
 
-1. Extract the entire ZIP into an ordinary folder.
-2. Have Node.js 22.16+ or 24.x installed. Nothing installs automatically.
-3. On Windows, double-click START-STUDIO.cmd.
-   It starts a local-only server and asks Microsoft Edge to open the studio.
-   If Edge does not open, visit http://127.0.0.1:3179 in Edge.
-4. Choose a preset, Render, listen, compare variations, and approve only after
-   listening. Export saves a ZIP containing the selected WAV and its manifest.
-5. "Save copy" exports a portable project. Keep backups before clearing browser
-   storage or changing the local address/port. Open the copy to restore it.
-6. Optional: Open examples/first-sounds.soundproject.json in the studio.
-   Sample audio is generated and UNREVIEWED, not a field-recording library.
+Use Node 24 in a separate writable checkout. Run these commands from the root.
 
-No npm install is necessary for the web studio, CLI, source compiler or tests.
-Use CHECK-SOURCE.cmd to rebuild and execute the automated source tests.
-CLI example: node nw-sound.mjs doctor
+    npm ci --ignore-scripts
+    npm run build
+    npm test
+    npm start
 
-IMPORTANT LIMITS
-This ZIP contains the implemented source and prebuilt web/CLI code, not a Windows
-EXE. Tauri/Rust source is included; its compile/permissions/installer tests remain
-NOT_RUN and Cargo.lock must be genuinely restored on Windows. See docs/WINDOWS-NATIVE.md.
+Open the local URL printed by the server. Start with examples/air-shift.recipe.json.
+Listen at low volume, save a portable copy, then reopen the copy before clearing
+browser storage. Stop the local server when finished.
 
-The original ZIP source/CLI suite had 86 passing tests. Independent WAV checks and an isolated
-React UI diagnostic passed. Full local-server browser acceptance was BLOCKED by
-the build container's navigation policy. Native installation, physical audio,
-human listening and full downstream-app acceptance have NOT been claimed.
-See docs/QUALIFICATION.md for exact evidence and remaining checks.
-
-GITHUB SOURCE REVIEW (2026-10-14)
-The corrected GitHub source passes 99 automated tests; see the review report.
-Launchers now rebuild this checkout offline before starting, rather than falling back
-to the original prebuilt delivery. Keep the checkout writable. No install is required.
-On a failed save, use Retry save or Save portable copy before reloading; the
-uncommitted result remains in memory. See docs/REVIEW-2026-10-14.md.
+The Rust desktop project has a separate lockfile and build requirements.
+Earlier ZIP launchers and test counts describe a different delivery. Use the
+current test output to evaluate this checkout. A passing automated test does
+not establish listening quality, native installation or downstream acceptance.
