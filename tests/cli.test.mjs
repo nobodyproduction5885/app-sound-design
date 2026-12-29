@@ -69,7 +69,8 @@ test('CLI refuses linked directory ancestry and linked WAV input', async (t) => 
         try {
             await fs.symlink(real, alias, linkType);
         } catch (error) {
-            if (process.platform === 'win32' && ['EPERM', 'EACCES', 'ENOTSUP'].includes(error?.code)) {
+            if (process.platform === 'win32' && process.env.SOUND_REQUIRE_JUNCTION !== '1'
+                    && ['EPERM', 'EACCES', 'ENOTSUP'].includes(error?.code)) {
                 t.skip('Windows refused NTFS junction fixture creation; linked-path enforcement remains untested on this host.');
                 return;
             }
