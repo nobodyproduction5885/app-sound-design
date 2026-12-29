@@ -10,7 +10,8 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 test('checkout CLI rebuilds stale output and refuses a broken source instead of falling back', async () => {
     const copy = await fs.mkdtemp(path.join(os.tmpdir(), 'nw-sound-launcher-'));
     try {
-        for (const name of ['src', 'public', 'vendor', 'scripts', 'schemas', 'tsconfig.json', 'package.json', 'nw-sound.mjs'])
+        // The launcher invokes scripts/build.mjs, which uses the checkout's local compiler.
+        for (const name of ['src', 'public', 'vendor', 'scripts', 'schemas', 'tsconfig.json', 'package.json', 'nw-sound.mjs', 'node_modules/typescript'])
             await fs.cp(path.join(root, name), path.join(copy, name), { recursive: true });
         const call = () => spawnSync(process.execPath, [path.join(copy, 'nw-sound.mjs'), 'doctor'],
             { cwd: copy, encoding: 'utf8', timeout: 30000 });
