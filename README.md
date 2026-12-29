@@ -1,16 +1,22 @@
 # Sound Design
 
-**Fun project · Creative sandbox** · Source under review
+Build a sound effect from a recipe and compare takes before exporting a WAV. The studio keeps the seed, waveform and review decision together.
 
-Design sound effects from recipes and export variations for listening tests.
+**Nobody Production** · Travis William Jones · Creative tool under review
 
-[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Notices](THIRD-PARTY-NOTICES.md)
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Notices](THIRD-PARTY-NOTICES.md) · [License](LICENSE)
 
-## Try a small example
+![Air shift showing the waveform, seed 42, zero clipped samples and an unreviewed first take](docs/portfolio/preview.png)
 
-Start with [`examples/air-shift.recipe.json`](examples/air-shift.recipe.json).
+*The local browser build rendered this 1.4-second effect. The interface retains the earlier Nobodyworld label.*
 
-Inspect a recipe, render one short variation and compare the exported WAV with its manifest. Read [source setup](START-HERE.txt) before testing playback.
+## Render and inspect Air shift
+
+1. Follow the [source setup](START-HERE.txt) and select **Air shift** in the sound library.
+2. Keep seed **42** and select **Render sound**. Inspect the waveform, peak and clipped sample count for **Take 01**.
+3. Choose **Four variations** to compare takes. Listen at low volume before approving any result. After export, compare the WAV with its manifest.
+
+The [example recipe](examples/air-shift.recipe.json) specifies 67,200 mono frames at 48 kHz. That gives the 1.4-second duration shown above.
 
 ## Scope and data
 
