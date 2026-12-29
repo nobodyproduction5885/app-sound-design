@@ -25,7 +25,7 @@ try {
     if (raw.length > 128 * 1024) fail('Invalid oversized transfer manifest.');
     const manifest = JSON.parse(raw);
     if (manifest.schema !== 'nw.sound-transfer/v1' || manifest.status !== 'CREATED_AND_HASHED' ||
-        manifest.source !== 'Nobodyworld/app-sound-design' || manifest.sourceHead !== expected ||
+        !['Nobodyworld/app-sound-design', 'nobodyproduction5885/app-sound-design'].includes(manifest.source) || manifest.sourceHead !== expected ||
         !Array.isArray(manifest.items) || !manifest.items.length) fail('Manifest identity/status mismatch.');
     const checks = await fs.readFile(path.join(kit, 'SHA256SUMS.txt'),'utf8');
     const expectedLines = new Map();
@@ -55,7 +55,7 @@ try {
     if (expectedLines.get('transfer-manifest.json') !== manifestHash ||
         expectedLines.size !== manifests.size + 1) fail('Transfer manifest SHA or checksum inventory mismatch.');
     if (![...['source.zip','history.bundle','RESTORE.txt']].every(n=>manifests.has(n))) fail('Required source/history/restore artifacts missing.');
-    console.log(JSON.stringify({status:'PASS',sourceHead:expected,checkedFiles:expectedLines.size,
+    console.log(JSON.stringify({status:'PASS',source:manifest.source,sourceHead:expected,checkedFiles:expectedLines.size,
         portableWorkspaceFiles:manifest.portableWorkspaceFiles,assets:manifest.additionalAssetFiles,
         exactGitSource:'CHECKSUM_VERIFIED',unexportedBrowserData:'NOT_COVERED',nativeTools:'NOT_COVERED'}));
 } catch (error) { console.error(error?.message||String(error)); process.exitCode=1; }
