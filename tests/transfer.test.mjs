@@ -14,7 +14,7 @@ function verify(dir, revision = head) {
   return spawnSync(process.execPath, [program, '--kit', dir, '--head', revision],
     { encoding: 'utf8', timeout: 15000 });
 }
-async function fixture(t) {
+async function fixture(t, source = 'Nobodyworld/app-sound-design') {
   const dir = await mkdtemp(join(tmpdir(), 'sound-transfer-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const items = [];
@@ -25,7 +25,7 @@ async function fixture(t) {
   }
   // Match the historical transfer format expected by the verifier.
   const manifest = JSON.stringify({schema: 'nw.sound-transfer/v1', status: 'CREATED_AND_HASHED',
-    source: 'Nobodyworld/app-sound-design', sourceHead: head, items});
+    source, sourceHead: head, items});
   await writeFile(join(dir, 'transfer-manifest.json'), manifest);
   const sums = items.map(item => item.sha256 + '  ' + item.file);
   sums.push(hash(manifest) + '  transfer-manifest.json');
@@ -37,6 +37,7 @@ test('verified copies do not certify native tools or browser data', async t => {
   const result = verify(await fixture(t));
   assert.equal(result.status, 0, result.stderr);
   const report = JSON.parse(result.stdout);
+  assert.equal(report.source, 'Nobodyworld/app-sound-design');
   assert.equal(report.checkedFiles, 4);
   assert.equal(report.exactGitSource, 'CHECKSUM_VERIFIED');
   assert.equal(report.nativeTools, 'NOT_COVERED');
@@ -55,4 +56,18 @@ test('a copy with the same length but changed contents fails verification', asyn
   const result = verify(dir);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /changed or truncated/);
+});
+
+test('a current kit keeps its declared source and revision', async t => {
+  const source = 'nobodyproduction5885/app-sound-design';
+  const result = verify(await fixture(t, source));
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).source, source);
+  assert.equal(JSON.parse(result.stdout).sourceHead, head);
+});
+
+test('an unrelated transfer source is refused even with valid checksums', async t => {
+  const result = verify(await fixture(t, 'other/app-sound-design'));
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /identity\/status mismatch/);
 });
